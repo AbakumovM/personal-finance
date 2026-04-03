@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.ruff_cache
+
+# Local-only files
+docs/
+ROADMAP.md
+BEST_PRACTICES.md
+PROJECT.md
+CLAUDE.md

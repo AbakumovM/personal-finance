@@ -1,0 +1,16 @@
+.venv/
+.git
+__pycache__
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.log
+.vscode/
+.idea/
+node_modules/
+ROADMAP.md
+README.md
+PROJECT.md
+BEST_PRACTICES.md
+.env.example
