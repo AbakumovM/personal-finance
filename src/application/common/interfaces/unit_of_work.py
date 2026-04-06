@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Self
 
+from src.domain.accounts.repositories.account_repository import AccountRepository
 from src.domain.auth.repositories.user_repository import UserRepository
 
 
@@ -13,6 +14,11 @@ class IUnitOfWork(ABC):
     @property
     @abstractmethod
     def user_repo(self) -> UserRepository:
+        pass
+
+    @property
+    @abstractmethod
+    def account_repo(self) -> AccountRepository:
         pass
 
     @abstractmethod

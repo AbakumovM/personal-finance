@@ -1,7 +1,11 @@
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from src.application.common.interfaces.unit_of_work import IUnitOfWork
+from src.domain.accounts.repositories.account_repository import AccountRepository
 from src.domain.auth.repositories.user_repository import UserRepository
+from src.infrastructure.database.repositories.accounts.account_repository import (
+    SQLAccountRepository,
+)
 from src.infrastructure.database.repositories.auth.use_repository import SQLUserRepository
 
 
@@ -14,6 +18,10 @@ class SQLAlchemyUnitOfWork(IUnitOfWork):
     @property
     def user_repo(self) -> UserRepository:
         return SQLUserRepository(self._session)
+
+    @property
+    def account_repo(self) -> AccountRepository:
+        return SQLAccountRepository(self._session)
 
     async def __aenter__(self) -> "IUnitOfWork":
         self._session = self._session_factory()
