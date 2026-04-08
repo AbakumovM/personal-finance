@@ -19,7 +19,7 @@ async def register(
 ) -> UserResponse:
     dto = CreateUserDTO(**user.model_dump())
     result = await use_case.execute(dto)
-    return UserResponse.model_validate(result.model_dump())
+    return UserResponse.model_validate(result)
 
 
 @router.post(
