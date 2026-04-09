@@ -10,7 +10,7 @@ services:
       POSTGRES_DB_TEST: ${POSTGRES_DB_TEST}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/init-test-db.sh:/docker-entrypoint-initdb.d/init-test-db.sh
+      - ./deploy/docker/init-test-db.sh:/docker-entrypoint-initdb.d/init-test-db.sh
     ports:
       - "5432:5432"
     healthcheck:
@@ -34,7 +34,9 @@ services:
     restart: unless-stopped
 
   app:
-    build: .
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     ports:
       - "8000:8000"
     env_file: .env
@@ -47,8 +49,8 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - ./src:/app/src
-      - ./alembic:/app/alembic  # ← только для разработки!
+      - ./backend/src:/app/src
+      - ./backend/alembic:/app/alembic  # ← только для разработки!
     restart: unless-stopped
 
 volumes:

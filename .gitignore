@@ -1,4 +1,5 @@
-# Python-generated files
+# ===== BACKEND =====
+# Python
 __pycache__/
 *.py[oc]
 build/
@@ -9,8 +10,16 @@ wheels/
 # Virtual environments
 .venv
 .ruff_cache
+.mypy_cache
+.pytest_cache
 
-# Local-only files
+# ===== FRONTEND =====
+node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# ===== LOCAL-ONLY DOCS =====
 docs/
 ROADMAP.md
 BEST_PRACTICES.md
